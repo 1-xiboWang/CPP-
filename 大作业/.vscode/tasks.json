@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "Build GridRobotRL (C++17)",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-Iinclude",
+                "src/main.cpp",
+                "src/GridMap.cpp",
+                "src/QLearningAgent.cpp",
+                "src/DataManager.cpp",
+                "src/ExperimentRunner.cpp",
+                "src/InputHelper.cpp",
+                "src/MenuUI.cpp",
+                "-o",
+                "grid_robot_rl.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

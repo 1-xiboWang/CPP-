@@ -1,0 +1,11 @@
+# Compiled binaries & object files
+*.exe
+*.o
+*.obj
+*.out
+build/
+cmake-build-*/
+
+# Temporary test logs
+tests/*.log
+tests/temp_*.txt

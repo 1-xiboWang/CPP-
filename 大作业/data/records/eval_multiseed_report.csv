@@ -1,0 +1,6 @@
+map_name,seed,bfs_shortest_steps,train_episodes,train_success_rate_pct,train_success_avg_steps,first_success_ep,converge_ep,formal_eval_success,formal_eval_steps,diff_from_bfs,formal_eval_reward
+"经典6x6障碍网格(map_01)",42,10,500,100.00,13.84,1,27,1,10,0,91.00
+"经典6x6障碍网格(map_01)",101,10,500,100.00,13.62,1,27,1,10,0,91.00
+"经典6x6障碍网格(map_01)",2026,10,500,100.00,13.35,1,23,1,10,0,91.00
+"经典6x6障碍网格(map_01)",777,10,500,100.00,13.58,1,30,1,10,0,91.00
+"经典6x6障碍网格(map_01)",999,10,500,100.00,13.61,1,39,1,10,0,91.00

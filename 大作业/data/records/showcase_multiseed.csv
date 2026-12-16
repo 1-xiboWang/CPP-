@@ -1,0 +1,6 @@
+map_name,seed,bfs_shortest_steps,train_episodes,train_success_rate_pct,train_success_avg_steps,first_success_ep,converge_ep,formal_eval_success,formal_eval_steps,diff_from_bfs,formal_eval_reward
+"8x8蛇形迷宫网格(map_02)",42,20,600,100.00,28.52,1,51,1,20,0,81.00
+"8x8蛇形迷宫网格(map_02)",101,20,600,99.67,27.68,2,62,1,20,0,81.00
+"8x8蛇形迷宫网格(map_02)",2026,20,600,99.83,28.05,1,41,1,20,0,81.00
+"8x8蛇形迷宫网格(map_02)",777,20,600,99.83,27.91,2,55,1,20,0,81.00
+"8x8蛇形迷宫网格(map_02)",999,20,600,100.00,28.20,1,50,1,20,0,81.00
