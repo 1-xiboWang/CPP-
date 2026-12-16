@@ -33,7 +33,7 @@ public:
     // 规定撞障碍/撞边界处理方式：机器人停留在原地不动，给予 obstacleReward 惩罚，回合未终止
     StepOutcome step(const Position& pos, Action action, const RewardConfig& rewardCfg) const;
 
-    // 使用广度优先搜索（BFS）计算起点到终点的理论最短路径（用于验收核对）
+    // 使用广度优先搜索（BFS）计算起点到终点的理论最短路径
     BFSResult computeBFSShortestPath() const;
 
     // 坐标与一维状态索引互转

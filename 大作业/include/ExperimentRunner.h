@@ -23,7 +23,7 @@ struct SeedEvalEntry {
     int diffFromBFS = -1;                   // 与 BFS 最短路的步数差 (formalEvalSteps - bfsSteps)
 };
 
-// 多种子综合验收报告
+// 多种子综合评估结果
 struct MultiSeedReport {
     std::string mapName;
     int bfsShortestSteps = -1;
@@ -81,7 +81,7 @@ struct MapAdaptationReport {
 
 class ExperimentRunner {
 public:
-    // 验收要求核心功能：多个固定随机种子重复训练 + 关闭随机探索(ε=0)正式评估 + 与BFS最短路比较
+    // 多个固定随机种子重复训练 + 关闭随机探索(ε=0)正式评估 + 与BFS最短路比较
     static MultiSeedReport runMultiSeedEvaluation(
         const GridMap& map,
         const TrainConfig& baseCfg,

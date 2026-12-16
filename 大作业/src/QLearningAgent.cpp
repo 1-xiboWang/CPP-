@@ -73,8 +73,7 @@ void QLearningAgent::updateQ(int state, Action action, double reward, int nextSt
     int actIdx = static_cast<int>(action);
     double currentQ = qTable_[state][actIdx];
 
-    // 关键算法规则（符合题目实现提示）：
-    // 到达终点（终止状态）时，不再计算后续状态的价值！
+    // 到达终点（终止状态）时，不再计算后续状态的价值
     double tdTarget = reward;
     if (!reachedGoal) {
         const auto& nextQVals = qTable_[nextState];
