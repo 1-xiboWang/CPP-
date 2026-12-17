@@ -35,7 +35,7 @@
 
 - **操作系统**：Windows 10 / Windows 11（兼容 Linux / macOS 终端）
 - **编译器版本**：TDM-GCC / MinGW-w64 `g++ 10.3.0`（支持 **C++17** 标准的 `g++ >= 8.0`、`clang++ >= 9.0` 或 MSVC `VS 2019/2022` 均可编译）
-- **外部依赖**：无第三方库依赖，全程使用相对路径访问 `data/` 目录。
+- **外部依赖**：仅使用 C++17 标准库，无第三方库依赖。
 
 ---
 
@@ -67,7 +67,7 @@ Project15_GridRobotRL/
 ├── docs/                                 # 实验报告目录
 │   └── 实验报告_项目15_网格机器人强化学习系统.md
 ├── tests/
-│   └── run_verification.ps1              # 自动化功能回归与异地目录独立编译测试脚本
+│   └── run_verification.ps1              # 自动化功能测试脚本
 ├── build.bat                             # Windows 一键编译脚本
 ├── run.bat                               # Windows 一键编译并启动脚本
 ├── Makefile                              # GNU Make / mingw32-make 构建文件

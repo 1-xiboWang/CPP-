@@ -1,6 +1,6 @@
 # 数据文件格式与字段含义说明 (`DATA_FORMAT.md`)
 
-本目录 (`data/`) 用于存放 **项目15：网格机器人强化学习系统** 运行所需的网格地图数据、Q 表模型文件、逐回合训练日志以及历史训练记录数据库。所有路径均采用**相对路径**（相对于工程根目录），无需任何绝对路径配置即可在任意电脑或新目录中直接运行。
+本目录 (`data/`) 用于存放网格机器人强化学习系统的网格地图文件、Q 表模型文件、逐回合训练日志以及历史训练记录。
 
 ---
 
@@ -120,5 +120,5 @@ S..#..
   - `obstacle_hits`：本回合撞击静态障碍或边界的次数
   - `reached_goal`：是否成功到达终点（`1`=成功，`0`=超时未达）
   - `epsilon`：本回合实际使用的探索率 $\epsilon$
-- **多种子正式验收评估表 (`eval_multiseed_report.csv`) 列说明**：
+- **多种子正式评估表 (`eval_multiseed_report.csv`) 列说明**：
   - `map_name, seed, bfs_shortest_steps, train_episodes, train_success_rate_pct, train_success_avg_steps, first_success_ep, converge_ep, formal_eval_success, formal_eval_steps, diff_from_bfs, formal_eval_reward`

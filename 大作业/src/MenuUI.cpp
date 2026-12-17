@@ -706,7 +706,7 @@ void MenuUI::handleRouteDemoAndInspectMenu() {
 
         std::cout << "\n================ [4] 演示学到的路线与 Q 表可视化 ================\n";
         std::cout << "  1. 静态完整轨迹展示 + 与 BFS 最短路径对比\n"
-                  << "  2. 动态逐帧动画演示机器人寻路过程 (推荐录屏展示！)\n"
+                  << "  2. 动态逐帧动画演示机器人寻路过程\n"
                   << "  3. 单步交互推演模式 (每按一次回车走一步，同步显示当前4个动作Q值)\n"
                   << "  4. 查看全局最优策略方向图 (↑↓←→) 与最大 Q 值热力表\n"
                   << "  5. 查询指定坐标 (row, col) 四个方向的精确 Q 值\n"
@@ -1149,9 +1149,9 @@ void MenuUI::handleDynamicMapAdaptationExp() {
     InputHelper::waitForEnter();
 }
 
-// ==================== [9] 一键全流程成果演示模式 (专为录屏设计) ====================
+// ==================== [9] 一键全流程运行演示 ====================
 void MenuUI::handleShowcaseDemoFlow() {
-    std::cout << "\n================ [9] 一键全流程成果演示 (Demo 录屏专版) ================\n";
+    std::cout << "\n================ [9] 一键全流程运行演示 ================\n";
     std::cout << "  本流程将自动展示：① 加载标准地图与BFS基准 -> ② Q-Learning多回合训练收敛\n"
               << "                    -> ③ 策略箭头图与寻路轨迹演示 -> ④ Q表文件保存与重新加载校验\n"
               << "                    -> ⑤ 5组固定随机种子正式验收评估。\n";
@@ -1174,7 +1174,7 @@ void MenuUI::handleShowcaseDemoFlow() {
               << ConsoleColor::reset() << "\n";
     renderMapWithOptionalPath(currentMap_, bfs.reachable ? &bfs.path : nullptr, nullptr);
     std::cout << "  地图名称: " << currentMap_.getName() << " | BFS 理论最短路 = " << bfs.shortestSteps << " 步\n";
-    InputHelper::waitForEnter("  [录屏提示] 按回车进入步骤 2 (执行多回合 Q-Learning 训练)...");
+    InputHelper::waitForEnter("  按 [Enter] 进入步骤 2 (执行多回合 Q-Learning 训练)...");
 
     // Step 2: 执行多回合训练
     std::cout << "\n" << ConsoleColor::cyan() << ">>> [演示步骤 2/5] 执行 " << trainCfg_.episodes
@@ -1191,14 +1191,14 @@ void MenuUI::handleShowcaseDemoFlow() {
 
     std::cout << "  首次成功: 第 " << sum.firstSuccessEpisode << " 回合 | 稳定收敛: 第 "
               << sum.convergeEpisode << " 回合 | ε=0 评估步数: " << rollout.steps << " 步\n";
-    InputHelper::waitForEnter("  [录屏提示] 按回车进入步骤 3 (动态路线动画与策略箭头图)...");
+    InputHelper::waitForEnter("  按 [Enter] 进入步骤 3 (动态路线动画与策略箭头图)...");
 
     // Step 3: 动态动画与策略图
     std::cout << "\n" << ConsoleColor::cyan() << ">>> [演示步骤 3/5] 动态寻路演示与最优策略方向图 <<<"
               << ConsoleColor::reset() << "\n";
     subAnimateLearnedRoute(rollout, 180);
     renderPolicyArrowGrid(currentMap_, agent_);
-    InputHelper::waitForEnter("  [录屏提示] 按回车进入步骤 4 (Q表持久化保存与清空重载验证)...");
+    InputHelper::waitForEnter("  按 [Enter] 进入步骤 4 (Q表持久化保存与清空重载验证)...");
 
     // Step 4: 保存与清空重新加载验证
     std::cout << "\n" << ConsoleColor::cyan() << ">>> [演示步骤 4/5] Q 表与训练记录持久化保存与重新加载 <<<"
@@ -1221,10 +1221,10 @@ void MenuUI::handleShowcaseDemoFlow() {
               << agent_.getMaxQValue(currentMap_.getStartPos().row, currentMap_.getStartPos().col)
               << "，不经重训直接贪心寻路: " << reloadEval.steps << " 步直达终点！\n"
               << ConsoleColor::reset();
-    InputHelper::waitForEnter("  [录屏提示] 按回车进入步骤 5 (5组固定随机种子正式验收评估)...");
+    InputHelper::waitForEnter("  按 [Enter] 进入步骤 5 (5组固定随机种子评估)...");
 
-    // Step 5: 5组随机种子验收评估
-    std::cout << "\n" << ConsoleColor::cyan() << ">>> [演示步骤 5/5] 5 组固定随机种子正式验收评估 (关闭探索 ε = 0) <<<"
+    // Step 5: 5组随机种子评估
+    std::cout << "\n" << ConsoleColor::cyan() << ">>> [演示步骤 5/5] 5 组固定随机种子正式评估 (关闭探索 ε = 0) <<<"
               << ConsoleColor::reset() << "\n";
     MultiSeedReport rep = ExperimentRunner::runMultiSeedEvaluation(
         currentMap_, trainCfg_, rewardCfg_, {42, 101, 2026, 777, 999});
@@ -1242,7 +1242,7 @@ void MenuUI::handleShowcaseDemoFlow() {
     }
     std::cout << "  ------------------------------------------------------------------------\n";
     std::cout << ConsoleColor::green() << ConsoleColor::bold()
-              << "  >>> 全流程成果展示圆满完成！5 组随机种子正式评估成功率 = " << rep.formalEvalSuccessRate
+              << "  >>> 全流程演示完成！5 组随机种子正式评估成功率 = " << rep.formalEvalSuccessRate
               << "%，平均步数 = " << rep.formalEvalSuccessAvgSteps << " 步！ <<<\n"
               << ConsoleColor::reset();
     InputHelper::waitForEnter();

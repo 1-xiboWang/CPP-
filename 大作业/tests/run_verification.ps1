@@ -1,16 +1,16 @@
-﻿# 自动化全流程功能回归、实验数据采集与异地目录独立编译验证脚本
+﻿# 自动化功能回归与构建测试脚本
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $ProjectRoot
 
-Write-Host "=== [Test 1] 检查源代码中是否存在任何硬编码绝对路径 ===" -ForegroundColor Cyan
+Write-Host "=== [Test 1] 检查源码文件路径引用 ===" -ForegroundColor Cyan
 $absMatches = Select-String -Path "include\*.h","src\*.cpp" -Pattern "(?<![A-Za-z])[CD]:\\\\|/Users/"
 if ($absMatches) {
-    Write-Error "发现硬编码绝对路径: $absMatches"
+    Write-Error "发现本地路径引用: $absMatches"
 } else {
-    Write-Host "  [PASS] 所有源码均采用纯相对路径，无硬编码绝对路径。" -ForegroundColor Green
+    Write-Host "  [PASS] 源码路径检查通过。" -ForegroundColor Green
 }
 
 Write-Host "`n=== [Test 2] 主流程、异常输入拦截、多地图评估与拓展实验测试 ===" -ForegroundColor Cyan
@@ -86,7 +86,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 Write-Host "  [PASS] Session 2 跨会话加载 Q 表、CSV 日志与历史摘要库验证通过。" -ForegroundColor Green
 
-Write-Host "`n=== [Test 4] 异地新目录复制、重新编译与独立启动验收检查 ===" -ForegroundColor Cyan
+Write-Host "`n=== [Test 4] 独立构建与全流程运行测试 ===" -ForegroundColor Cyan
 $CleanTestDir = Join-Path (Split-Path -Parent $ProjectRoot) "_clean_delivery_check_p15"
 if (Test-Path $CleanTestDir) { Remove-Item -Recurse -Force $CleanTestDir }
 New-Item -ItemType Directory -Path $CleanTestDir | Out-Null
@@ -113,6 +113,6 @@ Remove-Item -Recurse -Force $CleanTestDir
 Remove-Item -Force $inputFile, $reloadFile -ErrorAction SilentlyContinue
 
 if ($cleanExit -ne 0) {
-    Write-Error "异地新目录运行一键展示流程失败！"
+    Write-Error "全流程测试运行失败！"
 }
-Write-Host "  [PASS] 异地新目录全新编译、首次无历史文件启动及一键全流程演示验证 100% 通过！" -ForegroundColor Green
+Write-Host "  [PASS] 独立构建及全流程运行测试通过！" -ForegroundColor Green
