@@ -1,0 +1,18 @@
+name: Calculator
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev
+      - run: g++ -std=c++17 tests.cpp -lgtest_main -lgtest -pthread -o tests && ./tests
+      - run: docker build -t calculator .
+      - run: echo '1+2*3' | docker run -i --rm calculator | grep -F '1+2*3 = 7'
+      - run: docker save calculator | gzip > calculator.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calculator-image
+          path: calculator.tar.gz

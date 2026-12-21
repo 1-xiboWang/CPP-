@@ -1,0 +1,33 @@
+> g++ -std=c++17 -Wall -Wextra -pedantic arrays.cpp -o arrays.exe
+
+[exit 0]
+
+> arrays.exe
+输入
+5
+last double=2.5
+
+deep copy x: 1 -> 9, grid[1][2]=7
+
+row sums: 1 9
+
+first quadrant: 4
+
+(-2,2) (0,1) (3,4) (4,2) (6,-2) 
+
+max=5, strlen(hello)=5
+
+-1 2 5 
+
+5 2 -1 
+
+highest=100
+
+Gu Li Ma Wu Ye
+[exit 0]
+
+> arrays.exe
+输入
+0
+
+[exit 1]

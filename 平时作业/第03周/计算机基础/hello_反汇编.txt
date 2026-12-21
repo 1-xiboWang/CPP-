@@ -1,0 +1,17 @@
+hello.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000140001540 <main>:
+   140001540:	55                   	push   %rbp
+   140001541:	48 89 e5             	mov    %rsp,%rbp
+   140001544:	48 83 ec 20          	sub    $0x20,%rsp
+   140001548:	e8 f3 96 00 00       	call   14000ac40 <__main>
+   14000154d:	48 8d 15 ad 9a 0b 00 	lea    0xb9aad(%rip),%rdx        # 1400bb001 <std::piecewise_construct+0x1>
+   140001554:	48 8b 0d 85 ed 0b 00 	mov    0xbed85(%rip),%rcx        # 1400c02e0 <.refptr._ZSt4cout>
+   14000155b:	e8 30 26 0b 00       	call   1400b3b90 <std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)>
+   140001560:	b8 00 00 00 00       	mov    $0x0,%eax
+   140001565:	48 83 c4 20          	add    $0x20,%rsp
+   140001569:	5d                   	pop    %rbp
+   14000156a:	c3                   	ret

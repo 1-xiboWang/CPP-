@@ -1,0 +1,47 @@
+g++ (tdm64-1) 10.3.0
+
+[6-17_pointer]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+the value at p:9
+
+[6-18_release]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+the value of a is:5
+
+[6-20_circle]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+a=3 b=5 c=3 area=28.2743
+after changing c: a=3 c=8
+zero area=0
+negative rejected
+
+[6-21_letters]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe (input: 'Hello, C++ 2026!')
+letters=6
+> example.exe (input: '123 ?!')
+letters=0
+> example.exe (input: '')
+letters=0
+
+[6-22_reverse]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe (input: 'abcde')
+[edcba]
+> example.exe (input: 'ab cd!')
+[!dc ba]
+> example.exe (input: 'X')
+[X]
+> example.exe (input: '')
+[]
+
+[6-29_cast]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+5 2 3
+> g++ -DORIGINAL -std=c++17 -Wall -Wextra -pedantic main.cpp -o original.exe
+> original.exe (undefined behavior, observation only)
+0 1075052544 3

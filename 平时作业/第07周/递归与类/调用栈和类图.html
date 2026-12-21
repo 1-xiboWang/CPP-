@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>函数调用栈与 Clock 类图</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f4;color:#193042;font:16px/1.55 "Microsoft YaHei",sans-serif}
+section{max-width:880px;margin:24px auto;padding:36px 46px;background:white;border-top:5px solid #145b67}
+h1{font-size:26px;line-height:1.35;margin:0 0 12px}
+small{display:block;letter-spacing:2px;color:#145b67;font-weight:700;margin-bottom:8px}
+p{margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid #b8c9cf;text-align:left;padding:8px 12px}
+th{background:#e4eff0}
+code,.uml{font-family:Consolas,monospace}
+em,.tag{font-style:normal;color:#80411b;font-weight:700}
+.stack td:nth-child(2){font:16px/1.5 Consolas,monospace}
+.stack b{border:1px solid #296a75;color:#145b67;background:#e6f5f4;padding:2px 6px;border-radius:3px}
+.stack td:nth-child(3){font-family:Consolas,monospace}
+aside{border-left:3px solid #296a75;padding:8px 16px;background:#f3f7f9;margin:20px 0}
+.uml{border:2px solid #145b67;width:max-content;max-width:100%;margin:25px auto;font-size:17px}
+.uml div{padding:12px 24px}
+.uml div+div{border-top:1px solid #145b67}
+.uml div:first-child{font-size:23px;text-align:center;font-weight:bold;background:#e4eff0}
+@media print{body{background:white}section{margin:0;padding:20px 0 0;break-after:page}section:last-child{break-after:auto}}
+@media(max-width:630px){section{padding:18px 10px;overflow:auto}td,th{padding:4px}.uml{font-size:14px}.uml div{padding:10px}}
+</style>
+<section id="fac">
+<small>图 1　/　递归与返回　·　手绘参考</small>
+<h1>fac(4) 的五次调用怎样得到 24？</h1>
+<p><code>int fac(int n) { return n == 0 ? 1 : n * fac(n-1); }</code></p>
+<p>每个数字代表一个 fac 栈帧中 n 的值。从左往右排，高地址在左，低地址在右。带框的是当前栈帧，M 表示 main。</p>
+<table class="stack">
+<tr><th>事件</th><th>栈帧　高地址 → 低地址</th><th>ebp / esp</th><th>返回或等待</th></tr>
+<tr><td>进入 main</td><td><b>M</b></td><td>Bₘ / Sₘ</td><td>调用 fac(4)</td></tr>
+<tr><td>入栈 4</td><td>M → <b>4</b></td><td>B₄ / S₄</td><td>等待 4 × fac(3)</td></tr>
+<tr><td>入栈 3</td><td>M → 4 → <b>3</b></td><td>B₃ / S₃</td><td>等待 3 × fac(2)</td></tr>
+<tr><td>入栈 2</td><td>M → 4 → 3 → <b>2</b></td><td>B₂ / S₂</td><td>等待 2 × fac(1)</td></tr>
+<tr><td>入栈 1</td><td>M → 4 → 3 → 2 → <b>1</b></td><td>B₁ / S₁</td><td>等待 1 × fac(0)</td></tr>
+<tr><td>入栈 0</td><td>M → 4 → 3 → 2 → 1 → <b>0</b></td><td>B₀ / S₀</td><td>终止，返回 1</td></tr>
+<tr><td>弹出 0</td><td>M → 4 → 3 → 2 → <b>1</b></td><td>B₁ / S₁</td><td>1 × 1 = 1</td></tr>
+<tr><td>弹出 1</td><td>M → 4 → 3 → <b>2</b></td><td>B₂ / S₂</td><td>2 × 1 = 2</td></tr>
+<tr><td>弹出 2</td><td>M → 4 → <b>3</b></td><td>B₃ / S₃</td><td>3 × 2 = 6</td></tr>
+<tr><td>弹出 3</td><td>M → <b>4</b></td><td>B₄ / S₄</td><td>4 × 6 = 24</td></tr>
+<tr><td>弹出 4</td><td><b>M</b></td><td>Bₘ / Sₘ</td><td>main 收到 <em>24</em></td></tr>
+</table>
+<aside>示意图采用 32 位 x86 带帧指针的模型。为展示栈顶位置，假设每层预留 4 字节临时空间。Bₙ 表示该层保存旧 ebp 的位置，Sₙ = Bₙ − 4。每行只画出建帧完成或返回并清理参数之后的状态。</aside>
+<table>
+<tr><th>单层栈帧</th><th>内容</th><th>当前指针</th></tr>
+<tr><td>Bₙ + 8</td><td>形参 n</td><td>高地址</td></tr>
+<tr><td>Bₙ + 4</td><td>返回到调用者的位置</td><td>↓</td></tr>
+<tr><td>Bₙ</td><td>上一层保存的帧指针</td><td class="tag">← ebp</td></tr>
+<tr><td>Bₙ − 4</td><td>为临时结果预留的空间</td><td class="tag">← esp</td></tr>
+</table>
+</section>
+<section id="stack">
+<small>图 2　/　运行栈全景</small>
+<h1>main 调用 add(5, 7)</h1>
+<p>函数原型　<code>int add(int a, int b);</code><br>调用约定　32 位 x86 cdecl，参数从右向左压栈，调用方清理参数。</p>
+<table>
+<tr><th>栈帧</th><th>地址</th><th>内容</th><th>指针与方向</th></tr>
+<tr><td rowspan="2">main</td><td>较高</td><td>main 保存的旧帧指针和返回位置</td><td>高地址</td></tr>
+<tr><td>…</td><td>main 的局部变量</td><td>↓ 栈向下增长</td></tr>
+<tr><td rowspan="2">实参区</td><td>ebp + 12</td><td>b = 7，先压入</td><td>↓</td></tr>
+<tr><td>ebp + 8</td><td>a = 5，后压入</td><td>↓</td></tr>
+<tr><td rowspan="3">add</td><td>ebp + 4</td><td>call 后的下一条指令地址</td><td>↓</td></tr>
+<tr><td>ebp</td><td>保存 main 的 ebp</td><td class="tag">← ebp</td></tr>
+<tr><td>ebp − 4</td><td>局部变量 sum = 12</td><td class="tag">← esp　低地址</td></tr>
+</table>
+<aside>图中假设 add 用一个 4 字节局部变量暂存和。这里的 ebp 和 esp 都指向当前 add 栈帧中的位置，地址只表示相对偏移。</aside>
+<table>
+<tr><th>顺序</th><th>动作</th><th>栈的变化</th></tr>
+<tr><td>1</td><td><code>push 7 → push 5</code></td><td>esp 减少 8 字节</td></tr>
+<tr><td>2</td><td><code>call add</code></td><td>把返回地址压入栈</td></tr>
+<tr><td>3</td><td><code>push ebp → mov ebp, esp</code></td><td>保存并建立帧指针</td></tr>
+<tr><td>4</td><td><code>sub esp, 4</code></td><td>为 sum 分配空间，达到上图状态</td></tr>
+<tr><td>5</td><td>求和后把 12 放入 eax</td><td>返回值保存在寄存器中</td></tr>
+<tr><td>6</td><td><code>leave → ret</code></td><td>撤销局部空间，恢复旧 ebp，弹出返回地址</td></tr>
+<tr><td>7</td><td><code>add esp, 8</code></td><td>main 收回两个参数占用的空间</td></tr>
+</table>
+<p>本图说明课件中的 32 位调用模型。本地编译环境为 Windows x64，真实的汇编片段另见运行记录。</p>
+</section>
+<section id="clock">
+<small>图 3　/　UML 类图</small>
+<h1>Clock 的数据与接口</h1>
+<div class="uml">
+<div>Clock</div>
+<div>− hour : int<br>− minute : int<br>− second : int</div>
+<div>+ Clock(h : int = 0, m : int = 0, s : int = 0)<br>+ setTime(h : int, m : int, s : int) : void<br>+ showTime() : void {query}</div>
+</div>
+<p>− 代表 private，+ 代表 public。showTime 是只读成员函数，输出时间时不改变对象。</p>
+<aside><code>Clock myClock;</code>　初始显示 00:00:00。<br><code>myClock.setTime(8, 5, 9);</code>　调整到 08:05:09。<br><code>myClock.showTime();</code>　按两位数字输出时、分和秒。</aside>
+</section>
+</html>

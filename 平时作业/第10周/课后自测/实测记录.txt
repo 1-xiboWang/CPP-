@@ -1,0 +1,15 @@
+> g++ -std=c++17 -Wall -Wextra -pedantic sharing.cpp -o sharing.exe
+
+[exit 0]
+
+> sharing.exe
+area(2)=12.5664, volume(2)=33.5103
+
+calls: 1 2, fileCount=2
+
+(1,2)+(3,4)=(4,6)
+
+matrix * vector: 17 39
+
+const string: hello, length=5
+[exit 0]

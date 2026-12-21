@@ -1,0 +1,3 @@
+formula: C13H18O2
+exact: 206.130680, average: 206.2808
+exact - 206.28 = -0.149320

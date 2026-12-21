@@ -1,0 +1,33 @@
+g++ (tdm64-1) 10.3.0
+
+[8-6_shapes]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe (input: '3 4 2')
+Rectangle area=12.0000 perimeter=14.0000
+Circle area=12.5664 perimeter=12.5664
+> example.exe (input: '0 0 0')
+Rectangle area=0.0000 perimeter=0.0000
+Circle area=0.0000 perimeter=0.0000
+> example.exe (input: '3 4 -1')
+invalid: negative radius
+
+[8-7_point]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe (input: '2 -3')
+initial (2,-3)
+++p result=(3,-2) current=(3,-2) same object=true
+p++ result=(3,-2) current=(4,-1)
+--p result=(3,-2) current=(3,-2)
+p-- result=(3,-2) current=(2,-3)
+
+[8-extra_binding]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+Base::Display()
+Base::Print()
+Derived::Display()
+Derived::Print()
+Base::Display()
+Derived::Print()
+Derived::Display()
+Derived::Print()

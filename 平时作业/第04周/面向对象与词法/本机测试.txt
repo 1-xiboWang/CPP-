@@ -1,0 +1,80 @@
+g++ (tdm64-1) 10.3.0
+
+--- hello  ---
+Hello, World!
+
+
+--- 2_1  ---
+Hello, 武大 C++！
+
+
+--- people  ---
+Li, age 23, major: AI (graduate)
+meow
+woof
+
+
+--- debug  ---
+integer division: 3, fixed: 3.5
+
+--- formula  ---
+input: C9H8O4 H2O NaCl H0 C(OH)2 Q
+C9H8O4 = 180.16 g/mol
+H2O = 18.02 g/mol
+NaCl = 58.44 g/mol
+H0: invalid or unsupported formula
+C(OH)2: invalid or unsupported formula
+Q: invalid or unsupported formula
+
+
+--- formula_regex  ---
+input: C9H8O4 H2O NaCl H0 C(OH)2 Q
+C9H8O4 = 180.16 g/mol
+H2O = 18.02 g/mol
+NaCl = 58.44 g/mol
+H0: invalid or unsupported formula
+C(OH)2: invalid or unsupported formula
+Q: invalid or unsupported formula
+
+--- main  ---
+input: 2+3*4
+12/2/3
+-(1+.5)*4
+1/(3-3)
+(1+2
+1.5.2
+ans*2
+history
+clear
+ans
+quit
+Calculator | + - * / ( ) | ans history clear quit
+2+3*4 = 14
+12/2/3 = 2
+-(1+.5)*4 = -6
+Error: division by zero at column 8
+Error: missing ')' at column 5
+Error: unexpected character at column 4
+ans*2 = -12
+2+3*4 = 14
+12/2/3 = 2
+-(1+.5)*4 = -6
+ans*2 = -12
+History cleared.
+ans = 0
+
+
+g++ -g -Wall -Wextra -std=c++17 hello.cpp -o hello.exe
+g++ -g -Wall -Wextra -std=c++17 debug.cpp -o debug.exe
+g++ -g -Wall -Wextra -std=c++17 2_1.cpp -o 2_1.exe
+gcc -E hello.cpp -o hello.ii
+gcc -S hello.cpp -o hello.s
+gcc -c hello.cpp -o hello.o
+g++ hello.o -o hello.exe
+
+
+Hello, World!
+
+Breakpoint 1 at 0x14000158a: file debug.cpp, line 6.
+$1 = 3
+$2 = 3.5

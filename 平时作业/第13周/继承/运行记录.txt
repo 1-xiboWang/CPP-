@@ -1,0 +1,43 @@
+g++ (tdm64-1) 10.3.0
+
+[7-5_shapes]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe (input: '3 4 2 5')
+Rectangle area=12.0000
+Circle area=12.5664
+Square area=25.0000
+> example.exe (input: '3 -1 2 5')
+invalid: negative dimension
+
+[7-11_calls]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+object:
+DerivedClass::fn1
+DerivedClass::fn2
+BaseClass pointer:
+BaseClass::fn1
+BaseClass::fn2
+DerivedClass pointer:
+DerivedClass::fn1
+DerivedClass::fn2
+
+[7-15_base]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+void route matches Base2: false
+recovered route matches Base2: true
+x=1, y=2, Base2 y=2
+object=0x2132ce58e70, Base2=0x2132ce58e74
+
+[7-extra_order]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+BaseClass()
+DerivedClass()
+BaseClass(20)
+DerivedClass(20, 30)
+~DerivedClass()
+~BaseClass()
+~DerivedClass()
+~BaseClass()

@@ -1,0 +1,8 @@
+> g++ -std=c++17 -Wall -Wextra -pedantic practice.cpp -o practice.exe
+> .\practice.exe
+LC 412  PASS
+LC 448  PASS
+LC 485  PASS
+LC 704  PASS
+LC 1480  PASS
+Week 14   PASS (5/5)

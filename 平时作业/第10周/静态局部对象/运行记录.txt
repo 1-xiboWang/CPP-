@@ -1,0 +1,7 @@
+g++ (tdm64-1) 10.3.0
+
+[5-extra9_singleton]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+same object: true
+a=2 b=2

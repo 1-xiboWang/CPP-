@@ -1,0 +1,62 @@
+g++ (tdm64-1) 10.3.0
+
+[5-3_scope]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp scope.cpp -o example.exe
+> example.exe 
+x from main 5
+y from main 7
+x from myFunction 5
+y from myFunction 10
+
+Back from myFunction!
+
+x from main 5
+y from main 7
+
+[5-7_cat]
+> g++ -std=c++17 -Wall -Wextra -pedantic Cat.cpp main.cpp -o example.exe
+> example.exe 
+before=0
+Cat(): 1
+Cat(): 2
+Cat(copy): 3
+inner=3
+~Cat(): 2
+~Cat(): 1
+outer=1
+~Cat(): 0
+after=0
+
+[5-13_friends]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe (input: '0')
+initial=0
+after g=1
+after f=6
+after h=16
+> example.exe (input: '-6')
+initial=-6
+after g=-5
+after f=0
+after h=10
+
+[5-16_build]
+> g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o example.exe
+> example.exe 
+exit code: 0
+> g++ -std=c++17 -Wall -Wextra -pedantic -DCASE=1 -c main.cpp -o example.o
+main.cpp:10:15: error: too few arguments to function 'int f(int, int)'
+> g++ -std=c++17 -Wall -Wextra -pedantic -DCASE=2 -c main.cpp -o example.o
+> g++ example.o -o case.exe
+undefined reference to `f(int, int)'
+> g++ -std=c++17 -Wall -Wextra -pedantic -DCASE=3 -c main.cpp -o example.o
+> g++ example.o -o case.exe
+> case.exe
+exit code: 0
+
+[5-extra10_bank]
+> g++ -std=c++17 -Wall -Wextra -pedantic 5_11.cpp account.cpp -o example.exe
+> example.exe 
+#21325302 balance=10527.64
+#58320212 balance=6021.78
+Total: 16549.42

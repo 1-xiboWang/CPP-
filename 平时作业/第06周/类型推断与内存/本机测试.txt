@@ -1,0 +1,56 @@
+g++ (tdm64-1) 10.3.0
+
+--- 2_10  ---
+input: 2 -7 -1 0 8
+1 2
+
+--- aliases  ---
+5
+7
+7
+5
+5.5
+2.5
+
+
+--- memory  ---
+sizeof char short int float double: 1 2 4 4 8
+&x = 0xfe4d3ff83c
+bytes: 78 56 34 12 (little endian)
+after bytes[0]=ff: 123456ff
+struct A B: 12 8
+0.1+0.2 = 0.30000000000000004, equals 0.3? false
+first overflow: 21!
+35! mod 2^64: 6399018521010896896
+nan isNaN=true, inf isInf=true
+plain sum: 10000.000000018848
+Kahan: 10000
+
+-O0
+timesFive:
+.LFB0:
+	push	rbp
+	.seh_pushreg	rbp
+	mov	rbp, rsp
+	.seh_setframe	rbp, 0
+	sub	rsp, 16
+	.seh_stackalloc	16
+	.seh_endprologue
+	mov	DWORD PTR 16[rbp], ecx
+	mov	eax, DWORD PTR 16[rbp]
+	sal	eax, 2
+	mov	DWORD PTR -4[rbp], eax
+	mov	edx, DWORD PTR -4[rbp]
+	mov	eax, DWORD PTR 16[rbp]
+	add	eax, edx
+	add	rsp, 16
+	pop	rbp
+	ret
+	
+
+-O2
+timesFive:
+.LFB0:
+	.seh_endprologue
+	lea	eax, [rcx+rcx*4]
+	ret

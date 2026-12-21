@@ -1,0 +1,11 @@
+a f F1
+a s S2 0.015
+d 0 100 buy
+v 0 1.25
+s
+w 0 126 reject
+close 0
+w 0 125 sell
+close 0
+s
+e

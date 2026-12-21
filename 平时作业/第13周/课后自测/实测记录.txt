@@ -1,0 +1,369 @@
+> g++ -std=c++17 -Wall -Wextra -pedantic linear.cpp -o linear.exe
+
+[exit 0]
+
+> linear.exe
+case 1, det(A)=1.75832, x = 1.04058 0.987051 0.93504 0.881282
+
+case 2, det(A)=1.74321, x = 1.04959 0.998134 0.948378 0.791898
+
+case 3, det(A)=0, no unique solution
+[exit 0]
+
+> g++ -std=c++17 -Wall -Wextra -pedantic binding.cpp -o binding.exe
+
+[exit 0]
+
+> binding.exe
+room 201: 0 1
+
+7-3
+
+Base1::display()
+
+Base1::display()
+
+8-4 nonvirtual
+
+Base1::display()
+
+Base1::display()
+
+Base1::display()
+
+single virtual base: 42 42
+
+Base2::fun()
+
+Base2::fun()
+
+8-4 virtual
+
+Base1::display()
+
+Base2::display()
+
+Derived::display()
+
+8-5
+
+Derived destructor
+
+Base destructor
+
+8-9, 8-10
+
+typeid(b)=P4Base, typeid(*b)=4Base, Derived? false
+
+typeid(b)=P4Base, typeid(*b)=7Derived, Derived? true
+
+Derived destructor
+
+Base destructor
+
+Base destructor
+[exit 0]
+
+> g++ -std=c++17 -Wall -Wextra -pedantic -DBAD_ACCESS binding.cpp -o protected.exe
+binding.cpp: In function 'int main()':
+binding.cpp:85:13: error: 'int Card::id' is protected within this context
+   85 |     cout<<s.id;
+      |             ^~
+binding.cpp:9:9: note: declared protected here
+    9 |     int id;
+      |         ^~
+[exit 1]
+
+> g++ -std=c++17 -Wall -Wextra -pedantic bank/main.cpp bank/account.cpp bank/date.cpp -o bank.exe
+
+[exit 0]
+
+> bank.exe
+输入
+a s S3755217 0.015
+a s 02342342 0.015
+a c C5392394 10000 0.0005 50
+c 5
+d 0 5000 salary
+c 15
+w 2 2000 buy a cell
+c 25
+d 1 10000 sell stock 0323
+n
+d 2 2016 repay the credit
+c 5
+d 0 5500 salary
+n
+s
+e
+> a s S3755217 0.015
+
+2008-11-1	#S3755217 created
+
+> a s 02342342 0.015
+
+2008-11-1	#02342342 created
+
+> a c C5392394 10000 0.0005 50
+
+2008-11-1	#C5392394 created
+
+> c 5
+
+> d 0 5000 salary
+
+2008-11-5	#S3755217	5000.00	5000.00	 salary
+
+> c 15
+
+> w 2 2000 buy a cell
+
+2008-11-15	#C5392394	-2000.00	-2000.00	 buy a cell
+
+> c 25
+
+> d 1 10000 sell stock 0323
+
+2008-11-25	#02342342	10000.00	10000.00	 sell stock 0323
+
+> n
+
+2008-12-1	#C5392394	-16.00	-2016.00	interest
+
+> d 2 2016 repay the credit
+
+2008-12-1	#C5392394	2016.00	0.00	 repay the credit
+
+> c 5
+
+> d 0 5500 salary
+
+2008-12-5	#S3755217	5500.00	10500.00	 salary
+
+> n
+
+2009-1-1	#S3755217	17.77	10517.77	interest
+
+2009-1-1	#02342342	15.16	10015.16	interest
+
+2009-1-1	#C5392394	-50.00	-50.00	annual fee
+
+> s
+
+[0] S3755217	Balance: 10517.77
+
+[1] 02342342	Balance: 10015.16
+
+[2] C5392394	Balance: -50.00	Available credit:9950.00
+
+Total: 20482.93
+
+> e
+[exit 0]
+
+> bank.exe list
+输入
+a s S3755217 0.015
+a s 02342342 0.015
+a c C5392394 10000 0.0005 50
+c 5
+d 0 5000 salary
+c 15
+w 2 2000 buy a cell
+c 25
+d 1 10000 sell stock 0323
+n
+d 2 2016 repay the credit
+c 5
+d 0 5500 salary
+n
+s
+e
+> a s S3755217 0.015
+
+2008-11-1	#S3755217 created
+
+> a s 02342342 0.015
+
+2008-11-1	#02342342 created
+
+> a c C5392394 10000 0.0005 50
+
+2008-11-1	#C5392394 created
+
+> c 5
+
+> d 0 5000 salary
+
+2008-11-5	#S3755217	5000.00	5000.00	 salary
+
+> c 15
+
+> w 2 2000 buy a cell
+
+2008-11-15	#C5392394	-2000.00	-2000.00	 buy a cell
+
+> c 25
+
+> d 1 10000 sell stock 0323
+
+2008-11-25	#02342342	10000.00	10000.00	 sell stock 0323
+
+> n
+
+2008-12-1	#C5392394	-16.00	-2016.00	interest
+
+> d 2 2016 repay the credit
+
+2008-12-1	#C5392394	2016.00	0.00	 repay the credit
+
+> c 5
+
+> d 0 5500 salary
+
+2008-12-5	#S3755217	5500.00	10500.00	 salary
+
+> n
+
+2009-1-1	#S3755217	17.77	10517.77	interest
+
+2009-1-1	#02342342	15.16	10015.16	interest
+
+2009-1-1	#C5392394	-50.00	-50.00	annual fee
+
+> s
+
+[0] S3755217	Balance: 10517.77
+
+[1] 02342342	Balance: 10015.16
+
+[2] C5392394	Balance: -50.00	Available credit:9950.00
+
+Total: 20482.93
+
+> e
+[exit 0]
+
+> bank.exe
+输入
+a f F1
+a s S2 0.015
+d 0 100 buy
+v 0 1.25
+s
+w 0 126 reject
+close 0
+w 0 125 sell
+close 0
+s
+e
+> a f F1
+
+2008-11-1	#F1 created
+
+> a s S2 0.015
+
+2008-11-1	#S2 created
+
+> d 0 100 buy
+
+2008-11-1	#F1	100.00	100.00	 buy
+
+> v 0 1.25
+
+2008-11-1	#F1	25.00	125.00	revalue
+
+> s
+
+[0] F1	Balance: 125.00  units=100.00  NAV=1.25
+
+[1] S2	Balance: 0.00
+
+Total: 125.00
+
+> w 0 126 reject
+
+Error #F1: invalid redemption
+
+> close 0
+
+settle balance first
+
+> w 0 125 sell
+
+2008-11-1	#F1	-125.00	0.00	 sell
+
+> close 0
+
+closed
+
+> s
+
+[0] S2	Balance: 0.00
+
+Total: 0.00
+
+> e
+[exit 0]
+
+> bank.exe list
+输入
+a f F1
+a s S2 0.015
+d 0 100 buy
+v 0 1.25
+s
+w 0 126 reject
+close 0
+w 0 125 sell
+close 0
+s
+e
+> a f F1
+
+2008-11-1	#F1 created
+
+> a s S2 0.015
+
+2008-11-1	#S2 created
+
+> d 0 100 buy
+
+2008-11-1	#F1	100.00	100.00	 buy
+
+> v 0 1.25
+
+2008-11-1	#F1	25.00	125.00	revalue
+
+> s
+
+[0] F1	Balance: 125.00  units=100.00  NAV=1.25
+
+[1] S2	Balance: 0.00
+
+Total: 125.00
+
+> w 0 126 reject
+
+Error #F1: invalid redemption
+
+> close 0
+
+settle balance first
+
+> w 0 125 sell
+
+2008-11-1	#F1	-125.00	0.00	 sell
+
+> close 0
+
+closed
+
+> s
+
+[0] S2	Balance: 0.00
+
+Total: 0.00
+
+> e
+[exit 0]

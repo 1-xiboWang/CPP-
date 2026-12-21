@@ -1,0 +1,19 @@
+Running main() from googletest\src\gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from CalculatorTest
+[ RUN      ] CalculatorTest.Precedence
+[       OK ] CalculatorTest.Precedence (0 ms)
+[ RUN      ] CalculatorTest.ParenthesesAndUnary
+[       OK ] CalculatorTest.ParenthesesAndUnary (0 ms)
+[ RUN      ] CalculatorTest.NoHistoryOnError
+[       OK ] CalculatorTest.NoHistoryOnError (0 ms)
+[ RUN      ] CalculatorTest.SyntaxError
+[       OK ] CalculatorTest.SyntaxError (0 ms)
+[ RUN      ] CalculatorTest.Memory
+[       OK ] CalculatorTest.Memory (0 ms)
+[----------] 5 tests from CalculatorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 5 tests.
